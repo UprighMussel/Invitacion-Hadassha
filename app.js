@@ -367,44 +367,39 @@ document.addEventListener("DOMContentLoaded", () => {
     formData.append("mensaje", mensajeVal);
 
     try {
-      const response = await fetch(SCRIPT_URL, {
+      await fetch(SCRIPT_URL, {
         method: "POST",
+        mode: "no-cors",
         body: formData
       });
 
-      const result = await response.json();
+      const vaAAsistir = asistenciaVal === "Sí asistiré";
 
-      if (result.result === "success") {
-        const vaAAsistir = asistenciaVal === "Sí asistiré";
-
-        if (vaAAsistir) {
-          confetti({
-            particleCount: 115,
-            spread: 85,
-            origin: { y: 0.7 },
-            colors: ["#dc2626", "#ef4444", "#7f1d1d", "#ffffff"]
-          });
-          document.getElementById("done-title").textContent = "¡Pase Individual Confirmado!";
-          document.getElementById("done-desc").textContent =
-            "Tu lugar está asegurado. Nos vemos el 21 de diciembre a las 8:00 PM en Casa Aresa.";
-        } else {
-          document.getElementById("done-title").textContent = "Respuesta Registrada";
-          document.getElementById("done-desc").textContent =
-            "Gracias por avisarnos y por tus buenos deseos para Hadassha.";
-        }
-
-        document.getElementById("ticket-summary").innerHTML = `
-          <strong>Invitado:</strong> ${escapeHtml(nombreVal)}<br>
-          <strong>Estatus:</strong> ${escapeHtml(asistenciaVal)}<br>
-          ${cancionVal ? `<strong>Canción pedida:</strong> ${escapeHtml(cancionVal)}<br>` : ""}
-          <strong>Pase:</strong> Individual (1 persona)
-        `;
-
-        goToStep("done");
-        lucide.createIcons();
+      if (vaAAsistir) {
+        confetti({
+          particleCount: 115,
+          spread: 85,
+          origin: { y: 0.7 },
+          colors: ["#dc2626", "#ef4444", "#7f1d1d", "#ffffff"]
+        });
+        document.getElementById("done-title").textContent = "¡Pase Individual Confirmado!";
+        document.getElementById("done-desc").textContent =
+          "Tu lugar está asegurado. Nos vemos el 21 de diciembre a las 8:00 PM en Casa Aresa.";
       } else {
-        throw new Error(result.error || "Error desconocido");
+        document.getElementById("done-title").textContent = "Respuesta Registrada";
+        document.getElementById("done-desc").textContent =
+          "Gracias por avisarnos y por tus buenos deseos para Hadassha.";
       }
+
+      document.getElementById("ticket-summary").innerHTML = `
+        <strong>Invitado:</strong> ${escapeHtml(nombreVal)}<br>
+        <strong>Estatus:</strong> ${escapeHtml(asistenciaVal)}<br>
+        ${cancionVal ? `<strong>Canción pedida:</strong> ${escapeHtml(cancionVal)}<br>` : ""}
+        <strong>Pase:</strong> Individual (1 persona)
+      `;
+
+      goToStep("done");
+      lucide.createIcons();
     } catch (error) {
       console.error(error);
       feedback.textContent = "Hubo un problema al conectar con el registro. Intenta de nuevo.";
