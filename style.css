@@ -1,12 +1,14 @@
 :root {
   --bg-void: #050203;
-  --bg-card: rgba(16, 6, 8, 0.86);
+  --bg-card: rgba(16, 6, 9, 0.88);
   --crimson-bright: #ef4444;
   --crimson-main: #b91c1c;
   --crimson-deep: #6b0811;
-  --crimson-glow: rgba(220, 38, 38, 0.42);
-  --text-light: #f8f1f1;
-  --text-muted: #b8a3a5;
+  --gold-light: #fde68a;
+  --gold-main: #d4af37;
+  --gold-muted: rgba(212, 175, 55, 0.35);
+  --text-light: #faf5f5;
+  --text-muted: #c2adaf;
   --border-crimson: rgba(220, 38, 38, 0.42);
 }
 
@@ -23,9 +25,9 @@ html {
 body {
   background-color: var(--bg-void);
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(153, 14, 24, 0.36) 0%, transparent 55%),
-    radial-gradient(circle at 15% 65%, rgba(127, 10, 18, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 85% 90%, rgba(185, 28, 28, 0.20) 0%, transparent 50%);
+    radial-gradient(circle at 50% 0%, rgba(168, 16, 28, 0.40) 0%, transparent 55%),
+    radial-gradient(circle at 12% 45%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 88% 85%, rgba(185, 28, 28, 0.24) 0%, transparent 50%);
   color: var(--text-light);
   font-family: 'Montserrat', sans-serif;
   line-height: 1.6;
@@ -67,7 +69,6 @@ body {
   pointer-events: none;
 }
 
-/* Fondo extendido a toda la pantalla con la misma atmósfera de la foto */
 .cover-fullbleed-backdrop {
   position: absolute;
   inset: 0;
@@ -89,15 +90,10 @@ body {
 }
 
 @keyframes backdropDrift {
-  0% {
-    transform: scale(1.2) translate(0%, 0%);
-  }
-  100% {
-    transform: scale(1.28) translate(-1.5%, -1.5%);
-  }
+  0% { transform: scale(1.2) translate(0%, 0%); }
+  100% { transform: scale(1.28) translate(-1.5%, -1.5%); }
 }
 
-/* Resplandor carmesí central envolvente */
 .cover-ambient-aura {
   position: absolute;
   inset: 0;
@@ -111,7 +107,6 @@ body {
   100% { opacity: 1; }
 }
 
-/* Rayos de luz volumétrica girando a pantalla completa */
 .cover-light-rays {
   position: absolute;
   top: -35%;
@@ -122,13 +117,13 @@ body {
   background: conic-gradient(
     from 0deg at 50% 45%,
     transparent 0deg,
-    rgba(239, 68, 68, 0.11) 25deg,
+    rgba(239, 68, 68, 0.12) 25deg,
     transparent 55deg,
-    rgba(185, 28, 28, 0.13) 120deg,
+    rgba(212, 175, 55, 0.08) 120deg,
     transparent 160deg,
-    rgba(248, 113, 113, 0.09) 240deg,
+    rgba(248, 113, 113, 0.1) 240deg,
     transparent 290deg,
-    rgba(220, 38, 38, 0.11) 330deg,
+    rgba(220, 38, 38, 0.12) 330deg,
     transparent 360deg
   );
   animation: rotateRays 26s linear infinite;
@@ -139,7 +134,6 @@ body {
   to { transform: translateX(-50%) rotate(360deg); }
 }
 
-/* Escenario 3D del retrato sin cajas ni cortes */
 .hero-photo-stage {
   position: absolute;
   inset: 0;
@@ -162,7 +156,6 @@ body {
   transition: transform 0.18s ease-out;
 }
 
-/* En escritorio fundimos los lados del retrato para que se integre 100% con el fondo carmesí sin bordes */
 .portrait-feather-wrap {
   position: relative;
   height: 100%;
@@ -188,7 +181,6 @@ body {
   );
 }
 
-/* En pantallas verticales/móvil ocupa todo el ancho de borde a borde */
 @media (max-aspect-ratio: 4/5) {
   .portrait-feather-wrap {
     width: 100vw;
@@ -223,22 +215,17 @@ body {
 }
 
 @keyframes slowPortraitBreath {
-  0% {
-    transform: scale(1) translateY(0px);
-  }
-  100% {
-    transform: scale(1.045) translateY(-6px);
-  }
+  0% { transform: scale(1) translateY(0px); }
+  100% { transform: scale(1.045) translateY(-6px); }
 }
 
-/* Destello de luz real que barre la foto al abrir */
 .cinematic-sheen {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     115deg,
     transparent 20%,
-    rgba(255, 220, 220, 0.16) 46%,
+    rgba(253, 230, 138, 0.16) 46%,
     rgba(239, 68, 68, 0.24) 50%,
     rgba(255, 220, 220, 0.12) 54%,
     transparent 80%
@@ -253,7 +240,6 @@ body {
   100% { transform: translateX(130%); }
 }
 
-/* Viñeta sutil en el borde inferior para que el botón resalte sobre toda la pantalla */
 .fullscreen-edge-vignette {
   position: absolute;
   inset: 0;
@@ -263,13 +249,12 @@ body {
   pointer-events: none;
 }
 
-/* Filigranas minimalistas en esquinas superiores */
 .corner-ornament {
   position: absolute;
   top: 22px;
-  width: 48px;
-  height: 48px;
-  border-top: 1.5px solid rgba(239, 68, 68, 0.7);
+  width: 52px;
+  height: 52px;
+  border-top: 1.5px solid rgba(212, 175, 55, 0.65);
   z-index: 3;
   pointer-events: none;
   opacity: 0;
@@ -278,13 +263,13 @@ body {
 
 .corner-ornament.top-left {
   left: 22px;
-  border-left: 1.5px solid rgba(239, 68, 68, 0.7);
+  border-left: 1.5px solid rgba(212, 175, 55, 0.65);
   border-top-left-radius: 12px;
 }
 
 .corner-ornament.top-right {
   right: 22px;
-  border-right: 1.5px solid rgba(239, 68, 68, 0.7);
+  border-right: 1.5px solid rgba(212, 175, 55, 0.65);
   border-top-right-radius: 12px;
 }
 
@@ -292,7 +277,6 @@ body {
   to { opacity: 1; }
 }
 
-/* Lienzo interactivo de chispas sobre toda la portada */
 #cover-sparks-canvas {
   position: absolute;
   inset: 0;
@@ -302,7 +286,6 @@ body {
   pointer-events: none;
 }
 
-/* Barra inferior retardada con el botón Siguiente */
 .cover-bottom-bar {
   position: relative;
   z-index: 4;
@@ -330,9 +313,9 @@ body {
 }
 
 .cover-line {
-  width: 32px;
+  width: 36px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #ef4444, transparent);
+  background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
 }
 
 .cover-mini-label {
@@ -340,7 +323,7 @@ body {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.34em;
-  color: #fecaca;
+  color: var(--gold-light);
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98);
 }
 
@@ -350,10 +333,10 @@ body {
 
 @keyframes crimsonPulse {
   0%, 100% {
-    box-shadow: 0 8px 28px rgba(220, 38, 38, 0.55);
+    box-shadow: 0 8px 28px rgba(220, 38, 38, 0.55), 0 0 12px rgba(212, 175, 55, 0.25);
   }
   50% {
-    box-shadow: 0 12px 46px rgba(239, 68, 68, 0.9), 0 0 0 7px rgba(220, 38, 38, 0.16);
+    box-shadow: 0 12px 46px rgba(239, 68, 68, 0.9), 0 0 0 7px rgba(212, 175, 55, 0.18);
   }
 }
 
@@ -368,7 +351,7 @@ body {
   font-size: 0.9rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  border: 1px solid #f87171;
+  border: 1px solid rgba(253, 230, 138, 0.65);
   border-radius: 999px;
   padding: 0.92rem 2.1rem;
   cursor: pointer;
@@ -382,7 +365,7 @@ body {
 
 .crimson-btn:hover {
   transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 14px 36px rgba(239, 68, 68, 0.68);
+  box-shadow: 0 14px 36px rgba(239, 68, 68, 0.68), 0 0 18px rgba(212, 175, 55, 0.35);
   filter: brightness(1.08);
 }
 
@@ -418,10 +401,10 @@ body {
   gap: 0.5rem;
   margin-top: 1.1rem;
   padding: 0.72rem 1.45rem;
-  border: 1px solid var(--crimson-bright);
+  border: 1px solid rgba(212, 175, 55, 0.55);
   border-radius: 999px;
-  color: #fecaca;
-  background: rgba(185, 28, 28, 0.15);
+  color: var(--gold-light);
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.22), rgba(212, 175, 55, 0.08));
   text-decoration: none;
   font-size: 0.84rem;
   font-weight: 500;
@@ -431,6 +414,7 @@ body {
 
 .outline-crimson-btn:hover {
   background: var(--crimson-main);
+  border-color: var(--gold-light);
   color: #ffffff;
   transform: translateY(-2px);
   box-shadow: 0 0 22px rgba(220, 38, 38, 0.55);
@@ -444,8 +428,8 @@ body {
   height: 48px;
   border-radius: 50%;
   background: rgba(20, 5, 7, 0.92);
-  border: 1px solid var(--crimson-bright);
-  color: #fecaca;
+  border: 1px solid var(--gold-main);
+  color: var(--gold-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -474,9 +458,9 @@ body {
 .container {
   position: relative;
   z-index: 1;
-  max-width: 700px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 3.2rem 1.25rem 3rem;
+  padding: 3.2rem 1.25rem 3.5rem;
   display: flex;
   flex-direction: column;
   gap: 1.85rem;
@@ -505,8 +489,8 @@ body {
 }
 
 .crown-icon-top {
-  margin-bottom: 0.75rem;
-  filter: drop-shadow(0 0 14px rgba(220, 38, 38, 0.75));
+  margin-bottom: 0.7rem;
+  filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.55));
   animation: floatCrown 4s ease-in-out infinite;
 }
 
@@ -516,78 +500,116 @@ body {
 }
 
 .pre-title {
+  font-family: 'Cinzel', serif;
   font-size: 0.78rem;
-  letter-spacing: 0.35em;
-  color: #f87171;
-  margin-bottom: 0.4rem;
+  font-weight: 700;
+  letter-spacing: 0.36em;
+  color: var(--gold-light);
+  margin-bottom: 0.45rem;
 }
 
 .main-title {
   font-family: 'Cinzel', serif;
   font-size: 1.45rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   color: var(--text-light);
 }
 
 .celebrant-name {
   font-family: 'Cinzel Decorative', serif;
-  font-size: clamp(2.8rem, 9.5vw, 4.4rem);
+  font-size: clamp(2.8rem, 9.5vw, 4.5rem);
   font-weight: 900;
   line-height: 1.12;
-  background: linear-gradient(180deg, #ffffff 0%, #fca5a5 50%, #dc2626 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #fde68a 42%, #ef4444 82%, #991b1b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 22px rgba(220, 38, 38, 0.55));
-  margin: 0.35rem 0 0.9rem;
+  filter: drop-shadow(0 4px 24px rgba(220, 38, 38, 0.55));
+  margin: 0.35rem 0 0.85rem;
 }
 
-.crimson-ornament {
-  color: var(--crimson-bright);
-  letter-spacing: 0.22rem;
-  font-size: 0.9rem;
-  margin-bottom: 1.1rem;
+.royal-ornament {
+  color: var(--gold-main);
+  letter-spacing: 0.24rem;
+  font-size: 0.95rem;
+  margin-bottom: 1.3rem;
+}
+
+.royal-decree-box {
+  max-width: 560px;
+  margin: 0 auto 1.7rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(24, 8, 12, 0.75) 0%, rgba(12, 4, 6, 0.85) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(220, 38, 38, 0.12);
+}
+
+.hero-quote-lead {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.38rem;
+  color: var(--gold-light);
+  margin-bottom: 0.55rem;
+  line-height: 1.3;
 }
 
 .hero-quote {
-  font-style: italic;
-  color: var(--text-muted);
-  max-width: 500px;
-  margin: 0 auto 1.6rem;
-  font-size: 1rem;
+  color: var(--text-light);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.65;
 }
 
 .date-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
-  padding: 0.75rem 1.8rem;
-  border: 1px solid var(--border-crimson);
+  gap: 0.85rem;
+  padding: 0.78rem 1.9rem;
+  border: 1px solid rgba(212, 175, 55, 0.5);
   border-radius: 999px;
-  background: rgba(153, 27, 27, 0.2);
+  background: linear-gradient(135deg, rgba(153, 27, 27, 0.3), rgba(24, 8, 12, 0.85));
   font-family: 'Cinzel', serif;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   font-size: 0.9rem;
-  color: #fecaca;
-  box-shadow: 0 0 25px rgba(185, 28, 28, 0.25);
+  color: var(--gold-light);
+  box-shadow: 0 0 28px rgba(185, 28, 28, 0.32);
 }
 
-/* TARJETAS OBSIDIANA Y CARMESÍ */
+.date-pill .dot {
+  color: var(--crimson-bright);
+}
+
+/* TARJETAS OBSIDIANA, CARMESÍ Y ORO */
 .obsidian-card {
+  position: relative;
   background: var(--bg-card);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--border-crimson);
   border-radius: 22px;
   padding: 2rem 1.5rem;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(185, 28, 28, 0.08);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.68), inset 0 0 24px rgba(185, 28, 28, 0.08);
+  transition: transform 0.25s ease-out, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.interactive-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(239, 68, 68, 0.72);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.75), 0 0 28px rgba(220, 38, 38, 0.2);
+.obsidian-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.42), rgba(220, 38, 38, 0.25), rgba(212, 175, 55, 0.12));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.tilt-card:hover {
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 30px rgba(220, 38, 38, 0.24);
 }
 
 /* CUENTA REGRESIVA */
@@ -598,9 +620,9 @@ body {
 .section-subtitle {
   font-family: 'Cinzel', serif;
   font-size: 0.82rem;
-  letter-spacing: 0.26em;
-  color: #f87171;
-  margin-bottom: 1.2rem;
+  letter-spacing: 0.28em;
+  color: var(--gold-light);
+  margin-bottom: 1.25rem;
 }
 
 .countdown-grid {
@@ -610,32 +632,33 @@ body {
 }
 
 .time-box {
-  background: rgba(8, 2, 3, 0.85);
-  border: 1px solid rgba(220, 38, 38, 0.32);
-  border-radius: 14px;
-  padding: 1rem 0.5rem;
-  box-shadow: inset 0 0 12px rgba(220, 38, 38, 0.12);
+  background: linear-gradient(180deg, rgba(14, 4, 6, 0.92), rgba(6, 2, 3, 0.96));
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 16px;
+  padding: 1.05rem 0.5rem;
+  box-shadow: inset 0 0 14px rgba(220, 38, 38, 0.14);
 }
 
 .time-number {
   display: block;
   font-family: 'Cinzel', serif;
-  font-size: 1.95rem;
+  font-size: 2rem;
   font-weight: 700;
-  color: #fecaca;
+  background: linear-gradient(180deg, #ffffff 15%, #fde68a 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   line-height: 1.1;
   transition: transform 0.25s ease;
 }
 
 .time-number.tick {
   transform: scale(1.08);
-  color: #ffffff;
 }
 
 .time-label {
   font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: var(--text-muted);
 }
 
@@ -660,31 +683,31 @@ body {
 }
 
 .icon-circle {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  background: rgba(185, 28, 28, 0.22);
-  border: 1px solid var(--crimson-bright);
-  color: #fca5a5;
+  background: radial-gradient(circle, rgba(185, 28, 28, 0.32), rgba(24, 6, 10, 0.9));
+  border: 1px solid var(--gold-main);
+  color: var(--gold-light);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 1rem;
-  box-shadow: 0 0 18px rgba(220, 38, 38, 0.3);
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.32);
 }
 
 .detail-card h3 {
   font-family: 'Cinzel', serif;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   color: #f87171;
   margin-bottom: 0.35rem;
 }
 
 .highlight-text {
   font-family: 'Cinzel', serif;
-  font-size: 1.4rem;
+  font-size: 1.42rem;
   font-weight: 700;
   color: #ffffff;
   margin-bottom: 0.5rem;
@@ -696,60 +719,71 @@ body {
 }
 
 .muted-text strong {
-  color: #fecaca;
+  color: var(--gold-light);
 }
 
 .info-badge-box {
-  margin-top: 0.85rem;
+  margin-top: 0.9rem;
   color: #f8f1f1;
-  font-size: 0.83rem;
-  background: rgba(185, 28, 28, 0.14);
-  padding: 0.65rem 0.85rem;
+  font-size: 0.82rem;
+  background: rgba(185, 28, 28, 0.15);
+  padding: 0.68rem 0.88rem;
   border-radius: 12px;
-  border: 1px dashed var(--border-crimson);
+  border: 1px dashed rgba(212, 175, 55, 0.42);
   text-align: left;
 }
 
 /* CÓDIGO DE VESTIMENTA */
 .dresscode-card {
-  padding: 1.4rem 1.5rem;
+  padding: 1.45rem 1.5rem;
 }
 
 .dresscode-inner {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.1rem;
+}
+
+.dc-badge-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .dc-icon {
-  color: var(--crimson-bright);
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
+  color: var(--gold-light);
+  width: 26px;
+  height: 26px;
 }
 
 .dresscode-inner h3 {
   font-family: 'Cinzel', serif;
-  font-size: 0.98rem;
-  color: #fecaca;
-  margin-bottom: 0.2rem;
+  font-size: 1rem;
+  color: var(--gold-light);
+  margin-bottom: 0.22rem;
 }
 
 /* =========================================================
-   WIZARD RSVP PASO A PASO (APARTADOS UNO POR UNO)
+   WIZARD RSVP PASO A PASO + PASE REAL EN VIVO
    ========================================================= */
 .rsvp-header {
   text-align: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.35rem;
 }
 
 .badge-individual {
   display: inline-block;
   font-size: 0.72rem;
   letter-spacing: 0.18em;
-  color: #fecaca;
-  background: rgba(185, 28, 28, 0.2);
-  border: 1px solid var(--border-crimson);
+  color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.45);
   padding: 0.32rem 0.95rem;
   border-radius: 999px;
   margin-bottom: 0.75rem;
@@ -759,7 +793,13 @@ body {
   font-family: 'Cinzel', serif;
   font-size: 1.85rem;
   color: #ffffff;
-  margin-bottom: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.rsvp-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 1.15rem;
 }
 
 .wizard-progress-wrap {
@@ -770,10 +810,10 @@ body {
 .wizard-step-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.76rem;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #fca5a5;
+  color: var(--gold-light);
   margin-bottom: 0.45rem;
 }
 
@@ -787,15 +827,68 @@ body {
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #991b1b, #ef4444);
+  background: linear-gradient(90deg, #991b1b, #ef4444, #fde68a);
   border-radius: 999px;
   box-shadow: 0 0 12px rgba(239, 68, 68, 0.8);
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Boleto VIP en vivo */
+.live-pass-preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  margin-bottom: 1.5rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(38, 10, 15, 0.92), rgba(12, 4, 6, 0.95));
+  border: 1px dashed rgba(212, 175, 55, 0.55);
+  box-shadow: inset 0 0 18px rgba(212, 175, 55, 0.08);
+}
+
+.pass-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.pass-kicker {
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-main);
+  margin-bottom: 0.15rem;
+}
+
+.pass-left strong {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.pass-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  border-left: 1px dashed rgba(212, 175, 55, 0.35);
+  padding-left: 1rem;
+}
+
+.pass-seat {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.pass-date {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
 .rsvp-wizard {
   position: relative;
-  min-height: 240px;
+  min-height: 230px;
 }
 
 .wizard-step {
@@ -842,7 +935,7 @@ body {
 .wizard-step input[type="text"],
 .wizard-step textarea {
   background: rgba(7, 2, 3, 0.92);
-  border: 1px solid rgba(220, 38, 38, 0.38);
+  border: 1px solid rgba(212, 175, 55, 0.38);
   border-radius: 14px;
   padding: 0.95rem 1.1rem;
   color: #ffffff;
@@ -854,11 +947,10 @@ body {
 
 .wizard-step input[type="text"]:focus,
 .wizard-step textarea:focus {
-  border-color: var(--crimson-bright);
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.24);
+  border-color: var(--gold-light);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
 }
 
-/* Tarjetas interactivas de selección de asistencia */
 .choice-cards {
   display: flex;
   flex-direction: column;
@@ -881,14 +973,14 @@ body {
 }
 
 .choice-card:hover {
-  border-color: var(--crimson-bright);
-  background: rgba(185, 28, 28, 0.14);
+  border-color: var(--gold-main);
+  background: rgba(185, 28, 28, 0.16);
   transform: translateX(4px);
 }
 
 .choice-card.selected {
-  border-color: #f87171;
-  background: linear-gradient(135deg, rgba(185, 28, 28, 0.32), rgba(69, 10, 10, 0.45));
+  border-color: var(--gold-light);
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.36), rgba(69, 10, 10, 0.5));
   box-shadow: 0 0 24px rgba(220, 38, 38, 0.35);
 }
 
@@ -919,7 +1011,7 @@ body {
 }
 
 .choice-card.selected .choice-check {
-  color: #f87171;
+  color: var(--gold-light);
   transform: scale(1.15);
 }
 
@@ -951,7 +1043,6 @@ body {
   75% { transform: translateX(6px); }
 }
 
-/* Pantalla final registrada */
 .done-box {
   text-align: center;
   padding: 1rem 0.5rem;
@@ -962,12 +1053,12 @@ body {
 }
 
 .done-icon-ring {
-  width: 60px;
-  height: 60px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
   background: linear-gradient(135deg, #dc2626, #7f1d1d);
-  border: 2px solid #fca5a5;
-  color: #ffffff;
+  border: 2px solid var(--gold-light);
+  color: var(--gold-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -984,12 +1075,12 @@ body {
   width: 100%;
   max-width: 420px;
   background: rgba(8, 2, 3, 0.88);
-  border: 1px dashed var(--crimson-bright);
+  border: 1px dashed var(--gold-main);
   border-radius: 14px;
   padding: 1rem 1.2rem;
   font-size: 0.88rem;
-  color: #fecaca;
-  line-height: 1.7;
+  color: var(--gold-light);
+  line-height: 1.75;
 }
 
 .feedback-msg {
@@ -1011,6 +1102,6 @@ body {
   padding: 1.2rem 0;
   font-family: 'Cinzel', serif;
   font-size: 0.78rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   color: var(--text-muted);
 }

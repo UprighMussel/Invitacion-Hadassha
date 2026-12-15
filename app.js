@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   resizeSparks();
 
   function spawnSpark(x, y, burst = false) {
-    const isGold = Math.random() > 0.70;
+    const isGold = Math.random() > 0.55;
     return {
       x: x !== undefined ? x : Math.random() * sparksCanvas.width,
       y: y !== undefined ? y : sparksCanvas.height + Math.random() * 60,
@@ -62,8 +62,8 @@ document.addEventListener("DOMContentLoaded", () => {
       vy: burst ? (Math.random() - 0.7) * 5 : -(Math.random() * 1.4 + 0.5),
       alpha: burst ? 1 : Math.random() * 0.8 + 0.25,
       decay: burst ? Math.random() * 0.024 + 0.014 : 0.0022,
-      color: isGold ? "253, 224, 171" : "239, 68, 68",
-      glow: isGold ? "#f59e0b" : "#dc2626"
+      color: isGold ? "253, 230, 138" : "239, 68, 68",
+      glow: isGold ? "#d4af37" : "#dc2626"
     };
   }
 
@@ -73,7 +73,6 @@ document.addEventListener("DOMContentLoaded", () => {
     coverSparks.push(sp);
   }
 
-  // Al tocar o hacer clic en cualquier parte de la portada brotan chispas
   overlay.addEventListener("pointerdown", (e) => {
     if (!coverActive) return;
     for (let i = 0; i < 18; i++) {
@@ -125,10 +124,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 250);
 
     confetti({
-      particleCount: 95,
-      spread: 80,
+      particleCount: 100,
+      spread: 85,
       origin: { y: 0.6 },
-      colors: ["#dc2626", "#ef4444", "#7f1d1d", "#18181b", "#ffffff"]
+      colors: ["#dc2626", "#ef4444", "#d4af37", "#fde68a", "#ffffff"]
     });
 
     bgMusic.volume = 0.4;
@@ -152,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
     lucide.createIcons();
   });
 
-  // --- B. PARTÍCULAS / BRASAS CARMESÍ FLOTANTES GLOBALES ---
+  // --- B. PARTÍCULAS / BRASAS CARMESÍ Y DORADAS FLOTANTES GLOBALES ---
   const canvas = document.getElementById("ember-canvas");
   const ctx = canvas.getContext("2d");
   let embers = [];
@@ -164,14 +163,17 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", resizeCanvas);
   resizeCanvas();
 
-  for (let i = 0; i < 45; i++) {
+  for (let i = 0; i < 48; i++) {
+    const isGold = Math.random() > 0.65;
     embers.push({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
       r: Math.random() * 2.3 + 0.6,
       speedY: Math.random() * 0.7 + 0.25,
       drift: (Math.random() - 0.5) * 0.45,
-      alpha: Math.random() * 0.65 + 0.2
+      alpha: Math.random() * 0.65 + 0.2,
+      color: isGold ? "253, 230, 138" : "239, 68, 68",
+      glow: isGold ? "#d4af37" : "#dc2626"
     });
   }
 
@@ -186,16 +188,29 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(239, 68, 68, ${p.alpha})`;
+      ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
       ctx.shadowBlur = 9;
-      ctx.shadowColor = "#dc2626";
+      ctx.shadowColor = p.glow;
       ctx.fill();
     });
     requestAnimationFrame(animateEmbers);
   }
   animateEmbers();
 
-  // --- C. CUENTA REGRESIVA EN VIVO (21 DE DICIEMBRE 2026 - 8:00 PM) ---
+  // --- C. EFECTO TILT 3D SUTIL EN LAS TARJETAS ---
+  document.querySelectorAll(".tilt-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)";
+    });
+  });
+
+  // --- D. CUENTA REGRESIVA EN VIVO (21 DE DICIEMBRE 2026 - 8:00 PM) ---
   const eventDate = new Date("2026-12-21T20:00:00").getTime();
   const secEl = document.getElementById("seconds");
 
@@ -228,9 +243,11 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // --- D. WIZARD RSVP PASO A PASO (UNO POR UNO) ---
+  // --- E. WIZARD RSVP PASO A PASO + PASE VIP EN VIVO ---
   const steps = document.querySelectorAll(".wizard-step");
   const progressWrap = document.getElementById("wizard-progress-wrap");
+  const livePassPreview = document.getElementById("live-pass-preview");
+  const liveGuestName = document.getElementById("live-guest-name");
   const stepCounter = document.getElementById("step-counter");
   const stepPercent = document.getElementById("step-percent");
   const progressFill = document.getElementById("progress-fill");
@@ -245,6 +262,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const step2NextBtn = document.getElementById("step2-next-btn");
   const step4PrevBtn = document.getElementById("step4-prev-btn");
 
+  // Actualiza el nombre en el boleto VIP en tiempo real
+  nombreInput.addEventListener("input", () => {
+    const val = nombreInput.value.trim();
+    liveGuestName.textContent = val ? val : "Tu Nombre Aquí";
+  });
+
   function goToStep(stepKey) {
     steps.forEach((s) => {
       s.classList.remove("active");
@@ -255,10 +278,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (stepKey === "done") {
       progressWrap.classList.add("hidden");
+      livePassPreview.classList.add("hidden");
       return;
     }
 
     progressWrap.classList.remove("hidden");
+    livePassPreview.classList.remove("hidden");
     const num = Number(stepKey);
     const total = asistenciaInput.value === "No podré asistir" ? 3 : 4;
     const displayNum = (asistenciaInput.value === "No podré asistir" && num === 4) ? 3 : num;
@@ -342,7 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // --- E. ENVÍO DE DATOS A GOOGLE SHEETS ---
+  // --- F. ENVÍO DE DATOS A GOOGLE SHEETS ---
   const rsvpForm = document.getElementById("rsvp-form");
   const submitBtn = document.getElementById("submit-btn");
   const btnText = document.getElementById("btn-text");
@@ -377,12 +402,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (vaAAsistir) {
         confetti({
-          particleCount: 115,
-          spread: 85,
+          particleCount: 120,
+          spread: 88,
           origin: { y: 0.7 },
-          colors: ["#dc2626", "#ef4444", "#7f1d1d", "#ffffff"]
+          colors: ["#dc2626", "#ef4444", "#d4af37", "#fde68a", "#ffffff"]
         });
-        document.getElementById("done-title").textContent = "¡Pase Individual Confirmado!";
+        document.getElementById("done-title").textContent = "¡Pase Real Confirmado!";
         document.getElementById("done-desc").textContent =
           "Tu lugar está asegurado. Nos vemos el 21 de diciembre a las 8:00 PM en Casa Aresa.";
       } else {
@@ -413,6 +438,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("reset-wizard-btn").addEventListener("click", () => {
     rsvpForm.reset();
     asistenciaInput.value = "";
+    liveGuestName.textContent = "Tu Nombre Aquí";
     choiceCards.forEach((c) => c.classList.remove("selected"));
     goToStep(1);
   });

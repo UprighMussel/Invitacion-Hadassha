@@ -7,14 +7,14 @@
   
   <!-- Metaetiquetas para vista previa en WhatsApp -->
   <meta property="og:title" content="Mis XVIII Años · Hadassha" />
-  <meta property="og:description" content="21 de Diciembre 2026 · 8:00 PM · Casa Aresa. Confirma tu asistencia." />
+  <meta property="og:description" content="Oficialmente mayor de edad, eternamente la reina. 21 de Diciembre 2026 · 8:00 PM · Casa Aresa." />
   <meta property="og:image" content="hadassha-royal.jpg" />
   <meta property="og:type" content="website" />
 
   <!-- Tipografías Dark Royal -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   
   <!-- Iconos y Confeti -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -24,7 +24,7 @@
 </head>
 <body>
 
-  <!-- LIENZO DE BRASAS CARMESÍ DE FONDO GLOBAL -->
+  <!-- LIENZO DE BRASAS CARMESÍ Y DORADAS DE FONDO GLOBAL -->
   <canvas id="ember-canvas"></canvas>
 
   <!-- PANTALLA 1: PORTADA FULL-SCREEN SIN CORTES NI BORDES -->
@@ -54,11 +54,11 @@
       <div class="fullscreen-edge-vignette"></div>
     </div>
 
-    <!-- Capa 3: Filigranas minimalistas solo en las esquinas superiores -->
+    <!-- Capa 3: Filigranas reales en las esquinas superiores -->
     <div class="corner-ornament top-left" aria-hidden="true"></div>
     <div class="corner-ornament top-right" aria-hidden="true"></div>
 
-    <!-- Capa 4: Lienzo interactivo de chispas/brasas en toda la pantalla -->
+    <!-- Capa 4: Lienzo interactivo de chispas en toda la pantalla -->
     <canvas id="cover-sparks-canvas"></canvas>
 
     <!-- Capa 5: Barra inferior que emerge suavemente después de lucir la foto -->
@@ -86,31 +86,48 @@
   <!-- PANTALLA 2: INVITACIÓN PRINCIPAL FLUIDA -->
   <main id="main-invitation" class="container invitation-locked">
     
-    <!-- HERO -->
+    <!-- HERO ROYAL -->
     <header class="hero-section reveal-item">
       <div class="crown-icon-top">
-        <svg viewBox="0 0 64 48" width="48" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 38L10 14L22 26L32 8L42 26L54 14L60 38H4Z" stroke="#dc2626" stroke-width="2.5" fill="rgba(185,28,28,0.25)"/>
-          <rect x="4" y="40" width="56" height="4" rx="2" fill="#dc2626"/>
+        <svg viewBox="0 0 80 56" width="62" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="royalGold" x1="0" y1="0" x2="80" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="50%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#991b1b"/>
+            </linearGradient>
+          </defs>
+          <path d="M8 44L15 17L29 31L40 10L51 31L65 17L72 44H8Z" stroke="url(#royalGold)" stroke-width="2.5" fill="rgba(185,28,28,0.28)"/>
+          <circle cx="40" cy="8" r="2.8" fill="#fde68a"/>
+          <circle cx="15" cy="14" r="2.2" fill="#ef4444"/>
+          <circle cx="65" cy="14" r="2.2" fill="#ef4444"/>
+          <rect x="8" y="47" width="64" height="4" rx="2" fill="url(#royalGold)"/>
         </svg>
       </div>
-      <p class="pre-title">UNA NOCHE INOLVIDABLE</p>
+      <p class="pre-title">LLEVAR LA CORONA CON ESTILO</p>
       <h1 class="main-title">XVIII Años de</h1>
       <h2 class="celebrant-name">HADASSHA</h2>
-      <div class="crimson-ornament">❖ ─── ✦ ─── ❖</div>
-      <p class="hero-quote">
-        "El inicio de mi reinado. Acompáñame a celebrar mis 18 años en una noche intensa, elegante y llena de magia."
-      </p>
+      <div class="royal-ornament">❖ ─── ♛ ─── ❖</div>
+      
+      <div class="royal-decree-box">
+        <p class="hero-quote-lead">
+          “Oficialmente mayor de edad, eternamente la reina.”
+        </p>
+        <p class="hero-quote">
+          La corona está lista y la reina cumple 18. Te invito a celebrar este capítulo tan especial en una noche llena de brillo y magia: ven a festejar mis 18 años como se debe, ¡con mucha fiesta y buena compañía!
+        </p>
+      </div>
+
       <div class="date-pill">
         <span>21 · DICIEMBRE · 2026</span>
-        <span class="dot">•</span>
+        <span class="dot">✦</span>
         <span>8:00 PM</span>
       </div>
     </header>
 
     <!-- CUENTA REGRESIVA -->
     <section class="obsidian-card countdown-section reveal-item">
-      <h3 class="section-subtitle">LA CUENTA REGRESIVA HA COMENZADO</h3>
+      <h3 class="section-subtitle">LA CORONA ESTÁ LISTA · FALTAN</h3>
       <div class="countdown-grid">
         <div class="time-box">
           <span id="days" class="time-number">00</span>
@@ -134,7 +151,7 @@
     <!-- DETALLES DEL EVENTO -->
     <section class="details-grid reveal-item">
       <!-- Ubicación y Hora -->
-      <div class="obsidian-card detail-card interactive-card">
+      <div class="obsidian-card detail-card tilt-card">
         <div class="icon-circle">
           <i data-lucide="map-pin"></i>
         </div>
@@ -150,15 +167,15 @@
         </a>
       </div>
 
-      <!-- Piscina y Consumo -->
-      <div class="obsidian-card detail-card interactive-card">
+      <!-- Brindis & Bebidas -->
+      <div class="obsidian-card detail-card tilt-card">
         <div class="icon-circle">
           <i data-lucide="wine"></i>
         </div>
-        <h3>Ambiente & Consumo</h3>
-        <p class="highlight-text">Trae tu Consumo</p>
+        <h3>Brindis & Bebidas</h3>
+        <p class="highlight-text">Tu Bebida Favorita</p>
         <p class="muted-text">
-          Puedes llevar tu propio consumo (bebidas alcohólicas de tu preferencia).
+          Cada invitado es bienvenido a traer su bebida favorita para brindar juntos.
         </p>
         <div class="info-badge-box">
           <span>🏊‍♂️ <strong>Piscina disponible:</strong> El lugar cuenta con alberca; lleva traje de baño o cambio si gustas meterte.</span>
@@ -167,12 +184,14 @@
     </section>
 
     <!-- CÓDIGO DE VESTIMENTA -->
-    <section class="obsidian-card dresscode-card interactive-card reveal-item">
+    <section class="obsidian-card dresscode-card tilt-card reveal-item">
       <div class="dresscode-inner">
-        <i data-lucide="crown" class="dc-icon"></i>
+        <div class="dc-badge-icon">
+          <i data-lucide="crown" class="dc-icon"></i>
+        </div>
         <div>
-          <h3>Código de Vestimenta · Elegante / Nocturno</h3>
-          <p class="muted-text">Tonos sugeridos: Negro, Rojo Carmesí, Vino o tonos oscuros de gala.</p>
+          <h3>Código de Vestimenta · Gala Nocturna</h3>
+          <p class="muted-text">Lleva el estilo de la noche: Negro, Rojo Carmesí, Vino, Dorado o tonos oscuros elegantes.</p>
         </div>
       </div>
     </section>
@@ -180,8 +199,9 @@
     <!-- CONFIRMACIÓN DE ASISTENCIA PASO A PASO (UNO POR UNO) -->
     <section class="obsidian-card rsvp-section reveal-item" id="rsvp">
       <div class="rsvp-header">
-        <span class="badge-individual">CONFIRMACIÓN INDIVIDUAL · 1 PASE</span>
+        <span class="badge-individual">PASE REAL INDIVIDUAL · 1 PERSONA</span>
         <h3 class="royal-heading">Confirma tu Asistencia</h3>
+        <p class="rsvp-sub">Acompáñame a celebrar mis 18th y asegura tu lugar en la lista.</p>
         
         <!-- Barra de progreso fluida -->
         <div class="wizard-progress-wrap" id="wizard-progress-wrap">
@@ -195,13 +215,25 @@
         </div>
       </div>
 
+      <!-- Vista previa en vivo del Boleto VIP -->
+      <div class="live-pass-preview" id="live-pass-preview">
+        <div class="pass-left">
+          <span class="pass-kicker">ROYAL ACCESS · XVIII</span>
+          <strong id="live-guest-name">Tu Nombre Aquí</strong>
+        </div>
+        <div class="pass-right">
+          <span class="pass-seat">1 PASE</span>
+          <span class="pass-date">21 · DIC</span>
+        </div>
+      </div>
+
       <form id="rsvp-form" class="rsvp-wizard" novalidate>
         
         <!-- PASO 1: NOMBRE -->
         <div class="wizard-step active" data-step="1">
           <div class="step-body">
             <label for="nombre" class="step-question">¿Cuál es tu nombre y apellido?</label>
-            <p class="step-hint">Ingresa tu nombre completo para registrarte en la lista VIP.</p>
+            <p class="step-hint">Ingresa tu nombre completo para personalizar tu pase VIP.</p>
             <input type="text" id="nombre" name="nombre" placeholder="Ej. Sofía Martínez" autocomplete="name" />
             <p class="inline-error hidden" id="error-step-1">Por favor escribe tu nombre para continuar.</p>
           </div>
@@ -222,7 +254,7 @@
             <input type="hidden" id="asistencia" name="asistencia" value="" />
             <div class="choice-cards">
               <button type="button" class="choice-card" data-value="Sí asistiré">
-                <span class="choice-icon">🔥</span>
+                <span class="choice-icon">👑</span>
                 <div class="choice-text">
                   <strong>Sí, ahí estaré</strong>
                   <span>Confirmo mi asistencia a Casa Aresa</span>
@@ -275,8 +307,8 @@
         <!-- PASO 4: MENSAJE Y ENVÍO FINAL -->
         <div class="wizard-step" data-step="4">
           <div class="step-body">
-            <label for="mensaje" class="step-question">Deja un mensaje para Hadassha</label>
-            <p class="step-hint">Opcional: escríbele una felicitación por sus XVIII años.</p>
+            <label for="mensaje" class="step-question">Deja un mensaje para la Reina</label>
+            <p class="step-hint">Opcional: escríbele una felicitación a Hadassha por sus XVIII años.</p>
             <textarea id="mensaje" name="mensaje" rows="3" placeholder="Escribe tus buenos deseos..."></textarea>
           </div>
           <div class="wizard-actions space-between">
@@ -295,9 +327,9 @@
         <div class="wizard-step" data-step="done">
           <div class="done-box">
             <div class="done-icon-ring">
-              <i data-lucide="check"></i>
+              <i data-lucide="crown"></i>
             </div>
-            <h4 id="done-title">¡Confirmación Registrada!</h4>
+            <h4 id="done-title">¡Pase Individual Confirmado!</h4>
             <p id="done-desc" class="muted-text"></p>
             <div class="vip-ticket-summary" id="ticket-summary"></div>
             <button type="button" id="reset-wizard-btn" class="outline-crimson-btn">
