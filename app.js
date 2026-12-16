@@ -245,25 +245,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- E. LIMITANTE DE FECHA (SÁBADO 19 DE DICIEMBRE 2026 - 12:00 PM) + WIZARD RSVP ---
   const RSVP_DEADLINE = new Date("2026-12-19T12:00:00").getTime();
-  const rsvpClosedBox = document.getElementById("rsvp-closed-box");
-  const rsvpFormEl = document.getElementById("rsvp-form");
-  const progressWrapEl = document.getElementById("wizard-progress-wrap");
-  const livePassPreviewEl = document.getElementById("live-pass-preview");
+  const step1ContinueBtn = document.getElementById("step1-continue-btn");
+  const step1BtnLabel = document.getElementById("step1-btn-label");
+  const step1BtnIcon = document.getElementById("step1-btn-icon");
+  const deadlineSideNote = document.getElementById("deadline-side-note");
 
   function checkRsvpDeadline() {
     if (Date.now() >= RSVP_DEADLINE) {
-      rsvpFormEl.classList.add("hidden");
-      progressWrapEl.classList.add("hidden");
-      livePassPreviewEl.classList.add("hidden");
-      rsvpClosedBox.classList.remove("hidden");
+      const activeStep = document.querySelector(".wizard-step.active");
+      if (activeStep && activeStep.dataset.step !== "1" && activeStep.dataset.step !== "done") {
+        goToStep(1);
+      }
+      if (nombreInput) {
+        nombreInput.disabled = true;
+        nombreInput.placeholder = "Registro cerrado";
+      }
+      if (step1ContinueBtn) {
+        step1ContinueBtn.disabled = true;
+        step1ContinueBtn.classList.add("btn-locked");
+      }
+      if (step1BtnLabel) {
+        step1BtnLabel.textContent = "Ya no es posible confirmar asistencia";
+      }
+      if (step1BtnIcon) {
+        step1BtnIcon.setAttribute("data-lucide", "lock");
+      }
+      if (deadlineSideNote) {
+        deadlineSideNote.innerHTML = `<i data-lucide="clock" style="width:13px;height:13px;"></i><span>Plazo cerrado (Sáb 19 Dic · 12:00 PM)</span>`;
+      }
+      const submitBtnEl = document.getElementById("submit-btn");
+      if (submitBtnEl) {
+        submitBtnEl.disabled = true;
+        submitBtnEl.classList.add("btn-locked");
+      }
       lucide.createIcons();
       return true;
     }
     return false;
   }
-
-  checkRsvpDeadline();
-  setInterval(checkRsvpDeadline, 15000);
 
   const steps = document.querySelectorAll(".wizard-step");
   const progressWrap = document.getElementById("wizard-progress-wrap");
@@ -314,7 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
     stepPercent.textContent = `${pct}%`;
     progressFill.style.width = `${pct}%`;
 
-    if (num === 1) setTimeout(() => nombreInput.focus(), 150);
+    if (num === 1 && !nombreInput.disabled) setTimeout(() => nombreInput.focus(), 150);
     if (num === 3) setTimeout(() => cancionInput.focus(), 150);
     if (num === 4) setTimeout(() => mensajeInput.focus(), 150);
   }
@@ -322,6 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
   nombreInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
+      if (checkRsvpDeadline()) return;
       document.querySelector('[data-step="1"] .next-step-btn').click();
     }
   });
@@ -333,8 +353,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  checkRsvpDeadline();
+  setInterval(checkRsvpDeadline, 10000);
+
   document.querySelectorAll(".next-step-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (checkRsvpDeadline()) return;
       const currentStepEl = btn.closest(".wizard-step");
       const currentNum = Number(currentStepEl.dataset.step);
 
@@ -377,6 +401,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const choiceCards = document.querySelectorAll(".choice-card");
   choiceCards.forEach((card) => {
     card.addEventListener("click", () => {
+      if (checkRsvpDeadline()) return;
       choiceCards.forEach((c) => c.classList.remove("selected"));
       card.classList.add("selected");
       asistenciaInput.value = card.dataset.value;
@@ -455,20 +480,20 @@ document.addEventListener("DOMContentLoaded", () => {
       feedback.textContent = "Hubo un problema al conectar con el registro. Intenta de nuevo.";
       feedback.className = "feedback-msg error";
     } finally {
-      submitBtn.disabled = false;
-      btnText.textContent = "Enviar Confirmación";
+      if (!checkRsvpDeadline()) {
+        submitBtn.disabled = false;
+        btnText.textContent = "Enviar Confirmación";
+      }
     }
   });
 
   document.getElementById("reset-wizard-btn").addEventListener("click", () => {
-    if (checkRsvpDeadline()) {
-      return;
-    }
     rsvpForm.reset();
     asistenciaInput.value = "";
     liveGuestName.textContent = "Tu Nombre Aquí";
     choiceCards.forEach((c) => c.classList.remove("selected"));
     goToStep(1);
+    checkRsvpDeadline();
   });
 
   function escapeHtml(str) {
