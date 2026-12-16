@@ -54,7 +54,16 @@
       <div class="fullscreen-edge-vignette"></div>
     </div>
 
-    <!-- Capa 3: Filigranas reales en las esquinas superiores -->
+    <!-- Capa 3: Encabezado Real en la portada y filigranas superiores -->
+    <header class="cover-top-header">
+      <div class="cover-top-badge">
+        <span class="cover-sparkle">✦</span>
+        <span>XVIII AÑOS · HADASSHA</span>
+        <span class="cover-sparkle">✦</span>
+      </div>
+      <h1 class="cover-headline">Oficialmente mayor y la Reina está lista para celebrar!</h1>
+      <p class="cover-subheadline">Prepárate para una noche inolvidable!</p>
+    </header>
     <div class="corner-ornament top-left" aria-hidden="true"></div>
     <div class="corner-ornament top-right" aria-hidden="true"></div>
 
@@ -202,6 +211,10 @@
         <span class="badge-individual">PASE REAL INDIVIDUAL · 1 PERSONA</span>
         <h3 class="royal-heading">Confirma tu Asistencia</h3>
         <p class="rsvp-sub">Acompáñame a celebrar mis 18th y asegura tu lugar en la lista.</p>
+        <div class="deadline-banner" id="deadline-banner">
+          <i data-lucide="clock" style="width:14px;height:14px;"></i>
+          <span>Fecha límite: <strong>Sábado 19 de Diciembre, 2026 · 12:00 PM</strong></span>
+        </div>
         
         <!-- Barra de progreso fluida -->
         <div class="wizard-progress-wrap" id="wizard-progress-wrap">
@@ -237,10 +250,14 @@
             <input type="text" id="nombre" name="nombre" placeholder="Ej. Sofía Martínez" autocomplete="name" />
             <p class="inline-error hidden" id="error-step-1">Por favor escribe tu nombre para continuar.</p>
           </div>
-          <div class="wizard-actions">
-            <button type="button" class="crimson-btn next-step-btn" data-next="2">
-              <span>Continuar</span>
-              <i data-lucide="arrow-right"></i>
+          <div class="wizard-actions step1-actions">
+            <span class="deadline-side-note" id="deadline-side-note">
+              <i data-lucide="clock" style="width:13px;height:13px;"></i>
+              <span>Fecha límite: Sáb 19 Dic · 12:00 PM</span>
+            </span>
+            <button type="button" id="step1-continue-btn" class="crimson-btn next-step-btn" data-next="2">
+              <span id="step1-btn-label">Continuar</span>
+              <i data-lucide="arrow-right" id="step1-btn-icon"></i>
             </button>
           </div>
         </div>
