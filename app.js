@@ -243,7 +243,28 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // --- E. WIZARD RSVP PASO A PASO + PASE VIP EN VIVO ---
+  // --- E. LIMITANTE DE FECHA (SÁBADO 19 DE DICIEMBRE 2026 - 12:00 PM) + WIZARD RSVP ---
+  const RSVP_DEADLINE = new Date("2026-12-19T12:00:00").getTime();
+  const rsvpClosedBox = document.getElementById("rsvp-closed-box");
+  const rsvpFormEl = document.getElementById("rsvp-form");
+  const progressWrapEl = document.getElementById("wizard-progress-wrap");
+  const livePassPreviewEl = document.getElementById("live-pass-preview");
+
+  function checkRsvpDeadline() {
+    if (Date.now() >= RSVP_DEADLINE) {
+      rsvpFormEl.classList.add("hidden");
+      progressWrapEl.classList.add("hidden");
+      livePassPreviewEl.classList.add("hidden");
+      rsvpClosedBox.classList.remove("hidden");
+      lucide.createIcons();
+      return true;
+    }
+    return false;
+  }
+
+  checkRsvpDeadline();
+  setInterval(checkRsvpDeadline, 15000);
+
   const steps = document.querySelectorAll(".wizard-step");
   const progressWrap = document.getElementById("wizard-progress-wrap");
   const livePassPreview = document.getElementById("live-pass-preview");
@@ -376,6 +397,10 @@ document.addEventListener("DOMContentLoaded", () => {
   rsvpForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
+    if (checkRsvpDeadline()) {
+      return;
+    }
+
     submitBtn.disabled = true;
     btnText.textContent = "Guardando...";
     feedback.classList.add("hidden");
@@ -436,6 +461,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("reset-wizard-btn").addEventListener("click", () => {
+    if (checkRsvpDeadline()) {
+      return;
+    }
     rsvpForm.reset();
     asistenciaInput.value = "";
     liveGuestName.textContent = "Tu Nombre Aquí";
