@@ -252,6 +252,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function checkRsvpDeadline() {
     if (Date.now() >= RSVP_DEADLINE) {
+      // Regresar al paso 1 si estaba en pasos intermedios y bloquear el botón
       const activeStep = document.querySelector(".wizard-step.active");
       if (activeStep && activeStep.dataset.step !== "1" && activeStep.dataset.step !== "done") {
         goToStep(1);
@@ -333,7 +334,7 @@ document.addEventListener("DOMContentLoaded", () => {
     stepPercent.textContent = `${pct}%`;
     progressFill.style.width = `${pct}%`;
 
-    if (num === 1 && !nombreInput.disabled) setTimeout(() => nombreInput.focus(), 150);
+    if (num === 1) setTimeout(() => nombreInput.focus(), 150);
     if (num === 3) setTimeout(() => cancionInput.focus(), 150);
     if (num === 4) setTimeout(() => mensajeInput.focus(), 150);
   }
@@ -401,7 +402,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const choiceCards = document.querySelectorAll(".choice-card");
   choiceCards.forEach((card) => {
     card.addEventListener("click", () => {
-      if (checkRsvpDeadline()) return;
       choiceCards.forEach((c) => c.classList.remove("selected"));
       card.classList.add("selected");
       asistenciaInput.value = card.dataset.value;
@@ -480,10 +480,8 @@ document.addEventListener("DOMContentLoaded", () => {
       feedback.textContent = "Hubo un problema al conectar con el registro. Intenta de nuevo.";
       feedback.className = "feedback-msg error";
     } finally {
-      if (!checkRsvpDeadline()) {
-        submitBtn.disabled = false;
-        btnText.textContent = "Enviar Confirmación";
-      }
+      submitBtn.disabled = false;
+      btnText.textContent = "Enviar Confirmación";
     }
   });
 
@@ -493,7 +491,6 @@ document.addEventListener("DOMContentLoaded", () => {
     liveGuestName.textContent = "Tu Nombre Aquí";
     choiceCards.forEach((c) => c.classList.remove("selected"));
     goToStep(1);
-    checkRsvpDeadline();
   });
 
   function escapeHtml(str) {
