@@ -158,50 +158,42 @@ body {
 
 .portrait-feather-wrap {
   position: relative;
-  height: 92%;
-  width: min(94vw, 72vh);
+  height: 100%;
+  width: min(100vw, 56.25vh);
   overflow: hidden;
-  border-radius: 28px;
-  -webkit-mask-image: radial-gradient(
-    ellipse 52% 52% at 50% 48%,
-    #000000 66%,
-    rgba(0, 0, 0, 0.65) 84%,
+  border-radius: 0;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 7%,
+    #000000 93%,
     transparent 100%
   );
-  mask-image: radial-gradient(
-    ellipse 52% 52% at 50% 48%,
-    #000000 66%,
-    rgba(0, 0, 0, 0.65) 84%,
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 7%,
+    #000000 93%,
     transparent 100%
   );
 }
 
 @media (max-aspect-ratio: 4/5) {
   .portrait-feather-wrap {
-    width: 96vw;
-    height: 86%;
-    -webkit-mask-image: radial-gradient(
-      ellipse 56% 52% at 50% 48%,
-      #000000 70%,
-      rgba(0, 0, 0, 0.65) 88%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 56% 52% at 50% 48%,
-      #000000 70%,
-      rgba(0, 0, 0, 0.65) 88%,
-      transparent 100%
-    );
+    width: 100vw;
+    height: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
 .hero-full-portrait {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center 22%;
+  object-fit: cover;
+  object-position: center 12%;
   display: block;
-  filter: contrast(1.07) saturate(1.12);
+  filter: contrast(1.04) saturate(1.06);
   animation:
     dramaticReveal 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards,
     slowPortraitBreath 11s ease-in-out 1.6s infinite alternate;
@@ -211,18 +203,18 @@ body {
   0% {
     opacity: 0;
     transform: scale(1.05);
-    filter: brightness(0.45) contrast(1.2) blur(4px);
+    filter: brightness(0.55) contrast(1.15) blur(3px);
   }
   100% {
     opacity: 1;
-    transform: scale(0.92);
-    filter: brightness(1) contrast(1.07) saturate(1.12) blur(0px);
+    transform: scale(1);
+    filter: brightness(1) contrast(1.04) saturate(1.06) blur(0px);
   }
 }
 
 @keyframes slowPortraitBreath {
-  0% { transform: scale(0.92) translateY(0px); }
-  100% { transform: scale(0.955) translateY(-4px); }
+  0% { transform: scale(1) translateY(0px); }
+  100% { transform: scale(1.03) translateY(-3px); }
 }
 
 .cinematic-sheen {
@@ -262,12 +254,12 @@ body {
   left: 0;
   right: 0;
   z-index: 4;
-  padding: 1.45rem 2.6rem 1.2rem;
+  padding: 1.05rem 2.2rem 0.85rem;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
   pointer-events: none;
   opacity: 0;
   transform: translateY(-18px);
